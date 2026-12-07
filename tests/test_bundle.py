@@ -88,6 +88,10 @@ class PersonalScopeTests(unittest.TestCase):
                     '--profile', profile, '--target', 'macos-arm64', '--json']))
                 self.assertTrue(plan['actions'])
                 self.assertFalse(any(action['kind'] == 'dotfile' for action in plan['actions']))
+                if profile in ('john-mac-dev', 'john-dev'):
+                    packages = {action.get('package_id'): action for action in plan['actions']}
+                    self.assertEqual(packages['zsh']['provider'], 'brew')
+                    self.assertTrue({'oh-my-zsh', 'powerlevel10k'}.isdisjoint(packages))
 
 
 if __name__ == '__main__':
