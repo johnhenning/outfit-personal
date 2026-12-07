@@ -15,7 +15,7 @@ will not add apps to Dev. Their empty desktop role supplies no software defaults
   CleanShot X and Paste through Setapp, Bartender, Rectangle Pro, and Raycast.
 - Dev: explicitly includes 1Password, ChatGPT, Claude, Obsidian, Dia and Notion,
   plus the reviewed development tools: Git/GitHub CLI, curl, uv, jq, CMake,
-  Ninja, Node/pnpm, Ruff, pre-commit, Rust, Tailscale, Zsh/Oh My Zsh/Powerlevel10k,
+  Ninja, Node/pnpm, Ruff, pre-commit, Rust, Tailscale, Zsh,
   tmux, ripgrep, fd, bat, Neovim, Chrome, VS Code, Podman, Ghostty, iTerm2 and Warp.
   Dia, VS Code and iTerm2 are preferred install selections; this does not change
   macOS default-app associations. Neovim remains installed and is the shell editor.
@@ -30,7 +30,9 @@ curl -fsSL https://johnhenning.dev/tools/dotfiles/install.sh | sh
 ```
 
 Installation asks for confirmation and backs up existing managed configs before
-replacement. To preview without applying configs, use `sh -s -- --dry-run`
+replacement. It installs pinned Oh My Zsh and Powerlevel10k and loads the
+prompt automatically in the next Zsh session. The managed prompt settings live
+in `~/.config/zsh/p10k.zsh`. A personal `~/.p10k.zsh` takes precedence. To preview without applying configs, use `sh -s -- --dry-run`
 (or `sh -s -- --preview`) instead of `sh`. Credentials and private SSH hosts remain local;
 the 1Password SSH example is opt-in. Previously published bundles keep their
 original contents; use the new app-only release when available.
@@ -68,11 +70,6 @@ keys, or resolved secret templates.
   The standalone dotfiles repo includes an optional Mac agent socket example.
   It does not export keys or authorize requests. Keep host entries local and identity
   or signing choices in `~/.config/git/local.config`.
-- Oh My Zsh and Powerlevel10k remain guided manual installs in the runtime.
-  The shell enables the theme only once its files are present. Keep prompt
-  customization in `~/.p10k.zsh`. The standalone dotfiles repo also offers pinned
-  optional framework setup with `dotfiles plugins --apply` and machine settings
-  under `~/.config/shell/`, `~/.config/zsh/` and `~/.config/bash/`.
 
 Package setup and personal dotfile application are independent; preview both
 before applying. Public template dotfiles remain generic and optional.
